@@ -12,11 +12,11 @@ from . import code_quality
 
 
 class JACTestCase(unittest.TestCase):
-    def assertFunctionCalls(self, function: FunctionType, other_function: str):
-        usage.assert_function_dependency(self, function, True, other_function, verbose=True)
+    def assertFunctionCalls(self, function: FunctionType, other_function: str, num_required=1, or_more=False):
+        usage.assert_function_invokes_other(self, function, num_required, other_function, or_more, verbose=True)
 
     def assertFunctionDoesNotCall(self, function: FunctionType, other_function: str):
-        usage.assert_function_dependency(self, function, False, other_function, verbose=True)
+        usage.assert_function_invokes_other(self, function, 0, other_function, verbose=True)
 
     def assertNamingConventions(self, function: FunctionType, min_chars: int = None):
         naming.check_naming_in(self, function, min_chars, verbose=True)
@@ -63,3 +63,6 @@ class JACTestCase(unittest.TestCase):
         actual_params = list(inspect.signature(student_function).parameters)
         self.assertListEqual(actual_params, expected_params, f"❌ {student_function.__name__}: expected parameters {expected_params}, got {actual_params}"
     )
+
+    def assertFunctionUsesForLoop(self, student_function):
+        usage.assert_function_uses_for(self, student_function)

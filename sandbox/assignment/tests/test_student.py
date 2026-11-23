@@ -10,3 +10,15 @@ class Tests(JACTestCase):
 
     def test_params(self):
         self.assertFunctionParameters(student_file.func_with_params, ["a", "b", "c"])
+
+    def test_num_calls(self):
+        self.assertFunctionCalls(student_file.caller1, "called", 1)
+        self.assertFunctionCalls(student_file.caller2, "called", 2)
+        self.assertFunctionCalls(student_file.caller2, "caller1", 0)
+
+    def test_for(self):
+
+        self.assertFunctionUsesForLoop(student_file.callerN)
+        self.assertFunctionUsesForLoop(student_file.caller1)
+        
+        

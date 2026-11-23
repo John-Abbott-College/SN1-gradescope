@@ -1,7 +1,3 @@
-
-
-    
-
 def try_me():
     pair = get_parity
     print(pair)
@@ -35,3 +31,18 @@ def my_function():
 
 def func_with_params(a, c, b):
     pass
+
+
+def called():
+    pass
+
+def caller2():
+    called()
+    called()
+
+def caller1():
+    called()
+
+def callerN():
+    for i in [1, 2]:
+        print("hi")
